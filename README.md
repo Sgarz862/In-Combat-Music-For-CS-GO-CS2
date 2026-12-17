@@ -44,13 +44,14 @@ music\combat\Red Library Offices (Combat 2).mp3
 
 ## CS2
 
-Должна работать, но в CS2 я её ещё не проверял.
+Должна работать, но в CS2 я её ещё не проверял потому что не тянет.
 
 ## Сборка из исходников
 
 `build.bat` и `watcher\build_watcher.bat`. Нужен только .NET Framework 4, он уже есть в Windows 10 и 11.
 
 Сделано вместе с Claude (ИИ от Anthropic).
+Автор:x86
 
 ---
 
@@ -100,10 +101,11 @@ Everything in detail (settings, volume, track naming) is in `readme.txt`.
 
 ## CS2
 
-It should work, but I haven't tested it in CS2 yet.
+It should work, but I haven't tested it in CS2 yet because mine low end laptop cant run CS2.
 
 ## Building from source
 
 `build.bat` and `watcher\build_watcher.bat`. Needs only .NET Framework 4, which is already in Windows 10 and 11.
 
 Made together with Claude (Anthropic's AI).
+Author:x86
