@@ -1,3 +1,5 @@
+[![Combat Music — видео / video](https://img.youtube.com/vi/myGrkdZ3Doo/hqdefault.jpg)](https://youtu.be/myGrkdZ3Doo)
+
 # Combat Music для CS:GO и CS2
 
 Боевая музыка как в SWAT 4 и Ready or Not. Пока всё тихо — тишина, иногда еле слышный эмбиент. Началась перестрелка — врубается боевая музыка. Бой закончился — она плавно затихает.
