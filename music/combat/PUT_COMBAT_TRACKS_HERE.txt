@@ -1,0 +1,3 @@
+﻿Put combat tracks here (mp3 or wav work best; wma, m4a and flac usually play too).
+They play when a firefight starts, in random order.
+The program picks up new files by itself. This txt file can be deleted.

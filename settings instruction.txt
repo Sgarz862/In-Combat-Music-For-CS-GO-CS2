@@ -1,0 +1,384 @@
+НАСТРОЙКИ COMBAT MUSIC (config.ini)
+===================================
+
+Все параметры из config.ini с объяснением. Справа — значение, которое
+сейчас стоит в config.ini (у тебя может отличаться, если ты его менял).
+После правки config.ini выбери «Restart (apply settings)» в меню значка.
+Числа можно писать с точкой или запятой (0.2 или 0,2).
+true / false можно писать как 1 / 0, yes / no, on / off.
+
+
+[Volume] — ГРОМКОСТЬ
+--------------------
+volume = 30
+    Общая громкость музыки, 0-100. Удобнее менять в меню значка («Volume»).
+
+
+[Startup] — ЗАПУСК
+------------------
+autostart = false
+    true — программа сама добавляет себя в автозагрузку Windows.
+    false — не добавляет (её запускает сторож CombatMusicWatcher.exe вместе
+    с игрой). Тот же переключатель — «Start with Windows» в меню значка.
+
+quit_with_game = true
+    true — программа закрывается, когда закрывается игра.
+    false — остаётся в трее и ждёт следующего запуска игры.
+
+
+[When to play] — КОГДА ИГРАТЬ
+-----------------------------
+play_in_warmup = false
+    Музыка на разминке. false — на разминке тишина.
+
+stop_on_death = true
+    true — когда тебя убили, музыка быстро затихает.
+
+spectator_music = false
+    Музыка, пока после смерти смотришь за тиммейтом (бой тогда считается по
+    нему). false — нет.
+
+mute_when_unfocused = true
+    true — музыка молчит, пока окно игры не активно (alt-tab).
+
+
+[Ambient music] — ЭМБИЕНТ (музыка спокойствия, папка music\ambient)
+-------------------------------------------------------------------
+ambient_music = true
+    Включить эмбиент. То же — галочка «Ambient music» в меню значка.
+
+ambient_volume = 40
+    Громкость эмбиента в процентах от общей громкости (volume).
+    Удобнее менять в меню значка: «Ambient volume» -> Louder / Quieter.
+
+ambient_chance = 0.2
+    Шанс, что в раунде заиграет эмбиент (0.2 = 20 %, примерно каждый пятый
+    раунд). Бросается в начале каждого раунда. 0 — только при малом HP,
+    1 — каждый раунд.
+
+ambient_to_combat_fade = 0.05
+    Если бой начался во время эмбиента: за сколько секунд эмбиент уходит и
+    вступает боевой трек той же локации. Маленькое число = почти мгновенно.
+
+ambient_length_min = 25
+    Эмбиент играет с начала трека и обрывается в случайном месте — но не
+    раньше, чем через столько секунд.
+
+ambient_length_max = 0
+    Позже какой секунды трек точно оборвётся. 0 — в любом месте, вплоть до
+    конца трека.
+
+ambient_full_chance = 0.25
+    Шанс, что трек сыграет целиком, без обрыва (0.25 = каждый четвёртый раз).
+
+ambient_low_hp = 30
+    Когда HP падает ниже этого числа, эмбиент получает ещё один шанс в этом
+    раунде (даже если бой уже был). 0 — выключить.
+
+ambient_low_hp_multiplier = 3
+    Во сколько раз шанс при малом HP выше обычного
+    (ambient_chance x 3 = 0.2 x 3 = 60 %).
+
+ambient_kit_start_gap = 20
+    Сколько секунд после начала раунда эмбиент молчит, пока играет музыка
+    старта из музыкального набора игры. Во время закупки он молчит всегда.
+
+ambient_kit_end_gap = 12
+    За сколько секунд до конца раунда или до взрыва бомбы эмбиент затихает
+    (в это время набор играет музыку «10 секунд»).
+
+ambient_bomb_timer = 40
+    Таймер бомбы в секундах. Нужен, только если игра не присылает свои
+    таймеры (тогда программа считает сама от момента закладки).
+
+ambient_round_time = 115
+    Длина раунда в секундах (115 = 1:55). Нужна, только если игра не
+    присылает свои таймеры. На серверах с другой длиной раунда поменяй.
+    0 — не угадывать конец раунда.
+
+ambient_edge_fade_min = 1.5
+ambient_edge_fade_max = 2.0
+    Плавное появление в начале и затухание в конце эмбиента: каждый раз
+    случайно, от min до max секунд.
+
+
+[Combat] — БОЙ
+--------------
+combat_threshold = 3
+combat_window = 5
+    Бой начинается, когда за combat_window секунд набирается combat_threshold
+    очков (очки — см. points_... ниже). Сейчас: 3 очка за 5 секунд.
+
+quiet_after = 6
+    Сколько секунд без выстрелов и попаданий, после чего боевая музыка
+    начинает затихать. Новый выстрел или попадание поднимает её обратно.
+
+combat_resume = 0
+    Если новый бой начался в течение стольких секунд после прошлого, тот же
+    трек продолжается с того же места. 0 — каждый бой с нового трека.
+
+loop_in_combat = true
+    true — если бой длится до конца трека, этот же трек зацикливается (не
+    переключается на другую локацию посреди боя).
+    false — во время боя треки сменяют друг друга.
+
+loop_crossfade = 1
+    Бесшовный луп: сколько секунд конец трека накладывается на его же
+    начало. 0 — обычный повтор без наложения.
+
+points_shot = 1         твой выстрел (за каждый)
+points_damage = 3       по тебе попали
+points_kill = 3         ты убил противника
+points_flashed = 2      тебя ослепило флешкой
+points_burning = 2      ты горишь
+    Сколько очков даёт каждое событие.
+
+
+[Smoothness, seconds] — ПЛАВНОСТЬ, СЕКУНДЫ
+------------------------------------------
+combat_fade_in = 2.0
+    За сколько секунд нарастает боевая музыка в начале боя (когда эмбиента
+    не было; с эмбиентом — ambient_to_combat_fade).
+
+combat_fade_out = 5.0
+    За сколько секунд боевая музыка затихает полностью после затишья
+    (затихание начинается через quiet_after секунд).
+
+track_fade = 1.5
+    Переход между двумя разными треками: конец одного затухает, следующий
+    нарастает, столько секунд.
+
+quick_fade = 2.5
+    Быстрое затухание: смерть, конец раунда, выход из матча.
+
+
+[Technical] — ТЕХНИЧЕСКОЕ
+-------------------------
+port = 3360
+token = houndstrike-combat-music
+    Порт и пароль, по которым игра шлёт данные программе (Game State
+    Integration). Если поменять, программа сама обновит cfg игры, но игру
+    нужно один раз перезапустить.
+
+music_dir = music
+    Папка с музыкой (внутри — combat и ambient).
+
+game_cfg_dir =
+    Папка csgo\cfg игры. Пусто — найти автоматически.
+
+process_name = csgo
+check_process = true
+    Как называется процесс игры и проверять ли, что она запущена.
+
+debug = false
+    Подробный журнал (для поиска проблем).
+
+
+ДОПОЛНИТЕЛЬНО (в config.ini их нет, но можно дописать строкой)
+--------------------------------------------------------------
+combat_volume = 100         громкость боевой музыки, % от общей
+ambient_in_freezetime = true   разрешить эмбиент во время закупки (он всё
+                            равно молчит, пока играет музыкальный набор)
+ambient_fade_in = 3.0       плавный возврат эмбиента, если он прервался
+ambient_fade_out = 1.0      (старый параметр, сейчас не используется)
+rare_chance = 0.001         шанс редкого звука-пасхалки в начале боя
+                            (0.001 = 0.1 %; 0 — выключить)
+rare_pause = 3              пауза после этого звука перед боевой музыкой
+Старые названия calm_... (calm_volume, calm_chance и т.д.) тоже понимаются.
+
+
+
+
+================================================================================
+                              ENGLISH VERSION
+================================================================================
+
+COMBAT MUSIC SETTINGS (config.ini)
+==================================
+
+Every setting in config.ini, explained. On the right is the value currently in
+config.ini (yours may differ if you changed it). After editing config.ini pick
+"Restart (apply settings)" in the icon menu. Numbers may use a dot or a comma
+(0.2 or 0,2). true / false may also be written as 1 / 0, yes / no, on / off.
+
+
+[Volume]
+--------
+volume = 30
+    Main music volume, 0-100. Easier to change in the icon menu ("Volume").
+
+
+[Startup]
+---------
+autostart = false
+    true - the program adds itself to Windows startup.
+    false - it does not (the watcher CombatMusicWatcher.exe starts it with the
+    game). Same switch as "Start with Windows" in the icon menu.
+
+quit_with_game = true
+    true - the program exits when the game closes.
+    false - it stays in the tray and waits for the next game launch.
+
+
+[When to play]
+--------------
+play_in_warmup = false
+    Music during warmup. false - silence in warmup.
+
+stop_on_death = true
+    true - when you are killed, the music fades out quickly.
+
+spectator_music = false
+    Music while spectating a teammate after death (combat is then judged by
+    them). false - no.
+
+mute_when_unfocused = true
+    true - the music is silent while the game window is not active (alt-tab).
+
+
+[Ambient music] (music\ambient folder)
+--------------------------------------
+ambient_music = true
+    Turn ambient on. Same as the "Ambient music" check mark in the icon menu.
+
+ambient_volume = 40
+    Ambient volume as a percentage of the main volume (volume).
+    Easier to change in the icon menu: "Ambient volume" -> Louder / Quieter.
+
+ambient_chance = 0.2
+    Chance that a round gets an ambient track (0.2 = 20 %, about one round in
+    five). Rolled at the start of each round. 0 - only on low HP, 1 - every
+    round.
+
+ambient_to_combat_fade = 0.05
+    If a fight starts during ambient: how many seconds it takes for ambient to
+    leave and for the combat track of the same location to come in. A small
+    number = almost instantly.
+
+ambient_length_min = 25
+    Ambient plays from the start of a track and stops at a random moment - but
+    not earlier than this many seconds.
+
+ambient_length_max = 0
+    The latest second at which the track surely stops. 0 - anywhere, up to the
+    end of the track.
+
+ambient_full_chance = 0.25
+    Chance that the track plays all the way through (0.25 = one time in four).
+
+ambient_low_hp = 30
+    When your HP drops below this number, ambient gets one more chance this
+    round (even if there already was a fight). 0 - off.
+
+ambient_low_hp_multiplier = 3
+    How many times higher that low-HP chance is
+    (ambient_chance x 3 = 0.2 x 3 = 60 %).
+
+ambient_kit_start_gap = 20
+    How many seconds after the round starts ambient stays quiet while the
+    game's music kit plays its start music. During freezetime it is always
+    quiet.
+
+ambient_kit_end_gap = 12
+    How many seconds before the round ends or the bomb explodes ambient fades
+    away (the music kit plays its "10 seconds" music then).
+
+ambient_bomb_timer = 40
+    The bomb timer in seconds. Used only if the game sends no timers (the
+    program then counts from the plant).
+
+ambient_round_time = 115
+    Round length in seconds (115 = 1:55). Used only if the game sends no
+    timers. Change it for servers with another round length. 0 - do not guess
+    the round end.
+
+ambient_edge_fade_min = 1.5
+ambient_edge_fade_max = 2.0
+    Smooth fade-in at the start and fade-out at the end of ambient: random
+    each time, from min to max seconds.
+
+
+[Combat]
+--------
+combat_threshold = 3
+combat_window = 5
+    A fight starts when combat_threshold points are gathered within
+    combat_window seconds (points: see points_... below). Now: 3 points in 5
+    seconds.
+
+quiet_after = 6
+    Seconds without shots or hits after which combat music starts to fade. A
+    new shot or hit brings it back up.
+
+combat_resume = 0
+    If a new fight starts within this many seconds of the previous one, the
+    same track continues from where it was. 0 - every fight starts a new track.
+
+loop_in_combat = true
+    true - if a fight lasts to the end of a track, that same track loops (no
+    switch to another location mid-fight).
+    false - tracks follow one another during a fight.
+
+loop_crossfade = 1
+    Seamless loop: how many seconds the end of a track overlaps its own start.
+    0 - a plain restart with no overlap.
+
+points_shot = 1         your shot (each)
+points_damage = 3       you took a hit
+points_kill = 3         you killed an enemy
+points_flashed = 2      you got flashed
+points_burning = 2      you are on fire
+    How many points each event gives.
+
+
+[Smoothness, seconds]
+---------------------
+combat_fade_in = 2.0
+    How many seconds combat music takes to come in at the start of a fight
+    (when there was no ambient; with ambient - ambient_to_combat_fade).
+
+combat_fade_out = 5.0
+    How many seconds combat music takes to fade out completely once it is
+    quiet (the fade starts after quiet_after seconds).
+
+track_fade = 1.5
+    Crossover between two different tracks: the end of one fades out, the next
+    fades in, over this many seconds.
+
+quick_fade = 2.5
+    Quick fade-out: death, end of round, leaving the match.
+
+
+[Technical]
+-----------
+port = 3360
+token = houndstrike-combat-music
+    The port and password the game uses to send data to the program (Game
+    State Integration). If changed, the program updates the game cfg itself,
+    but the game must be restarted once.
+
+music_dir = music
+    The music folder (with combat and ambient inside).
+
+game_cfg_dir =
+    The game's csgo\cfg folder. Empty - find it automatically.
+
+process_name = csgo
+check_process = true
+    The game's process name and whether to check that it is running.
+
+debug = false
+    Verbose log (for troubleshooting).
+
+
+EXTRA (not in config.ini, but you can add them as a line)
+---------------------------------------------------------
+combat_volume = 100         combat music volume, % of the main volume
+ambient_in_freezetime = true   allow ambient during freezetime (it still keeps
+                            quiet while the music kit plays)
+ambient_fade_in = 3.0       smooth return of ambient if it was interrupted
+ambient_fade_out = 1.0      (old setting, no longer used)
+rare_chance = 0.001         chance of the rare easter-egg sound at the start of
+                            a fight (0.001 = 0.1 %; 0 - off)
+rare_pause = 3              pause after that sound before the combat music
+The old calm_... names (calm_volume, calm_chance etc.) also work.

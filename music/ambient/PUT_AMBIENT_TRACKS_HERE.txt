@@ -1,0 +1,4 @@
+﻿Put ambient music here, e.g. "Red Library Offices (Ambient).mp3".
+It plays rarely and quietly while there is no fight. If a fight starts,
+combat music of the same location (name before the bracket) kicks in.
+This txt file can be deleted.
