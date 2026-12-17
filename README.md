@@ -50,7 +50,7 @@ music\combat\Red Library Offices (Combat 2).mp3
 
 `build.bat` и `watcher\build_watcher.bat`. Нужен только .NET Framework 4, он уже есть в Windows 10 и 11.
 
-Сделано вместе с Claude (ИИ от Anthropic).
+Сделано вместе с Claude (Мой лучший друг).
 Автор:x86
 
 ---
@@ -107,5 +107,5 @@ It should work, but I haven't tested it in CS2 yet because mine low end laptop c
 
 `build.bat` and `watcher\build_watcher.bat`. Needs only .NET Framework 4, which is already in Windows 10 and 11.
 
-Made together with Claude (Anthropic's AI).
+Made together with Claude (My best friend).
 Author:x86
